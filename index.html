@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educación Cultural y Artística - Niños de 5 años</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #fce4ec; padding: 20px; text-align: center; }
+        h1 { color: #c2185b; margin-bottom: 30px; font-size: 2em; }
+        .contenedor-botones { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 30px; }
+        button { padding: 15px 20px; font-size: 1.1em; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; color: white; transition: transform 0.2s; }
+        button:hover { transform: scale(1.05); }
+        #btnColores { background-color: #e91e63; }
+        #btnDibujo { background-color: #9c27b0; }
+        #btnMusica { background-color: #673ab7; }
+        #btnExpresion { background-color: #3f51b5; }
+
+        .contenedor-act { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: none; }
+        .progreso { font-size: 1.1em; color: #ad1457; margin-bottom: 15px; }
+        .pregunta { font-size: 1.7em; margin: 20px 0; color: #263238; font-weight: bold; }
+        .opciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 15px 0; }
+        .opcion { background-color: #f3e5f5; color: #263238; padding: 12px 25px; font-size: 1.5em; border-radius: 10px; border: 2px solid #ab47bc; }
+        .opcion:hover { background-color: #e1bee7; }
+        .mensaje { font-size: 1.3em; margin: 10px 0; font-weight: bold; }
+        .correcto { color: #388e3c; }
+        .incorrecto { color: #d32f2f; }
+        .controles { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .btn-voz { background-color: #ab47bc; }
+        .btn-sig { background-color: #2196f3; display: none; }
+        .btn-volver { background-color: #78909c; }
+    </style>
+</head>
+<body>
+    <h1>🎨 Educación Cultural y Artística 🎨</h1>
+
+    <div class="contenedor-botones" id="menu">
+        <button id="btnColores">🌈 Los Colores</button>
+        <button id="btnDibujo">✏️ Dibujo y Formas</button>
+        <button id="btnMusica">🎵 Música y Sonidos</button>
+        <button id="btnExpresion">💃 Expresión Corporal</button>
+    </div>
+
+    <div class="contenedor-act" id="areaAct">
+        <h2 id="tituloAct"></h2>
+        <div class="progreso" id="progreso"></div>
+        <div class="pregunta" id="pregunta"></div>
+        <div class="opciones" id="opciones"></div>
+        <div class="mensaje" id="mensaje"></div>
+        <div class="controles">
+            <button class="btn-voz" id="btnLeer">🔊 Escuchar</button>
+            <button class="btn-sig" id="btnSig">➡️ Siguiente</button>
+            <button class="btn-volver" id="btnVolver">🔙 Volver</button>
+        </div>
+    </div>
+
+    <script>
+        // Ejercicios adaptados para niños de 5 años
+        const actividades = {
+            colores: [
+                {p: "¿De qué color es el sol?", ops: ["amarillo", "azul", "verde"], r: "amarillo"},
+                {p: "¿De qué color es el pasto?", ops: ["verde", "rojo", "blanco"], r: "verde"},
+                {p: "¿De qué color es el cielo?", ops: ["azul", "negro", "marrón"], r: "azul"},
+                {p: "¿De qué color es una manzana madura?", ops: ["roja", "negra", "azul"], r: "roja"},
+                {p: "¿De qué color es la nieve?", ops: ["blanca", "gris", "amarilla"], r: "blanca"},
+                {p: "¿De qué color es una naranja?", ops: ["naranja", "verde", "morada"], r: "naranja"},
+                {p: "¿De qué color es una uva?", ops: ["morada", "roja", "azul"], r: "morada"},
+                {p: "¿De qué color es el chocolate?", ops: ["marrón", "blanco", "verde"], r: "marrón"},
+                {p: "¿El rojo y el amarillo hacen...?", ops: ["naranja", "verde", "azul"], r: "naranja"},
+                {p: "¿El azul y el amarillo hacen...?", ops: ["verde", "rojo", "negro"], r: "verde"},
+                {p: "¿De qué color es un plátano maduro?", ops: ["amarillo", "verde", "rojo"], r: "amarillo"},
+                {p: "¿De qué color es el mar?", ops: ["azul", "marrón", "rojo"], r: "azul"},
+                {p: "¿De qué color es una fresa?", ops: ["roja", "azul", "blanca"], r: "roja"},
+                {p: "¿De qué color es el carbón?", ops: ["negro", "blanco", "gris"], r: "negro"},
+                {p: "¿De qué color es la leche?", ops: ["blanca", "amarilla", "negra"], r: "blanca"},
+                {p: "¿Cuál es el color del cielo al atardecer?", ops: ["naranja o rosa", "verde", "negro"], r: "naranja o rosa"},
+                {p: "¿El azul y el rojo hacen...?", ops: ["morado", "verde", "amarillo"], r: "morado"},
+                {p: "¿De qué color es la hierba seca?", ops: ["marrón", "azul", "rojo"], r: "marrón"},
+                {p: "¿De qué color es un limón?", ops: ["amarillo", "morado", "azul"], r: "amarillo"},
+                {p: "¿El arcoíris tiene muchos...?", ops: ["colores", "formas", "tamaños"], r: "colores"},
+                {p: "¿De qué color es la bandera de Ecuador?", ops: ["amarillo, azul y rojo", "verde y blanco", "azul y negro"], r: "amarillo, azul y rojo"},
+                {p: "¿Mezclando blanco y negro sale...?", ops: ["gris", "verde", "rosa"], r: "gris"},
+                {p: "¿De qué color suele ser el mar?", ops: ["azul", "rojo", "amarillo"], r: "azul"},
+                {p: "¿De qué color es una hoja seca?", ops: ["marrón", "azul", "verde"], r: "marrón"},
+                {p: "¿El color de la calabaza es...?", ops: ["naranja", "azul", "negro"], r: "naranja"},
+                {p: "¿De qué color son las nubes?", ops: ["blancas", "negras", "rojas"], r: "blancas"},
+                {p: "¿El color del fuego es...?", ops: ["rojo o naranja", "azul", "verde"], r: "rojo o naranja"},
+                {p: "¿De qué color es una sandía por fuera?", ops: ["verde", "roja", "amarilla"], r: "verde"},
+                {p: "¿Todos los colores son bonitos?", ops: ["sí", "no", "solo algunos"], r: "sí"},
+                {p: "¿Con qué colores pintarías una flor?", ops: ["los que quieras", "solo rojo", "solo azul"], r: "los que quieras"}
+            ],
+            dibujo: [
+                {p: "¿Qué forma tiene una pelota?", ops: ["círculo", "cuadrado", "triángulo"], r: "círculo"},
+                {p: "¿Qué forma tiene una puerta?", ops: ["rectángulo", "círculo", "estrella"], r: "rectángulo"},
+                {p: "¿Qué forma tiene una señal de peligro?", ops: ["triángulo", "cuadrado", "círculo"], r: "triángulo"},
+                {p: "¿Qué forma tiene un dado?", ops: ["cuadrado", "triángulo", "círculo"], r: "cuadrado"},
+                {p: "¿Para dibujar usamos...?", ops: ["lápices", "cucharas", "zapatos"], r: "lápices"},
+                {p: "¿Para pintar grandes áreas usamos...?", ops: ["pincel", "tijera", "regla"], r: "pincel"},
+                {p: "¿Qué forma tiene el sol?", ops: ["círculo con rayos", "cuadrado", "triángulo"], r: "círculo con rayos"},
+                {p: "¿Qué forma tiene una casa sencilla?", ops: ["cuadrado y triángulo", "círculo", "solo líneas"], r: "cuadrado y triángulo"},
+                {p: "¿Podemos dibujar lo que imaginamos?", ops: ["sí", "no", "solo lo que vemos"], r: "sí"},
+                {p: "¿Qué usamos para no mancharnos?", ops: ["delantal", "sombrero", "guantes"], r: "delantal"},
+                {p: "¿Una línea que sube y baja es...?", ops: ["ondulada", "recta", "rota"], r: "ondulada"},
+                {p: "¿Una línea derecha es...?", ops: ["recta", "curva", "zigzag"], r: "recta"},
+                {p: "¿Qué forma tiene una estrella?", ops: ["puntas", "redonda", "cuadrada"], r: "puntas"},
+                {p: "¿Podemos mezclar colores?", ops: ["sí", "no", "solo dos"], r: "sí"},
+                {p: "¿Dibujar nos hace sentir...?", ops: ["felices", "tristes", "enojados"], r: "felices"},
+                {p: "¿Qué forma tiene un plato?", ops: ["círculo", "cuadrado", "triángulo"], r: "círculo"},
+                {p: "¿Con qué dibujamos líneas negras?", ops: ["lápiz negro", "rojo", "azul"], r: "lápiz negro"},
+                {p: "¿Podemos usar las manos para pintar?", ops: ["sí", "no", "solo los pies"], r: "sí"},
+                {p: "¿El papel sirve para...?", ops: ["dibujar", "comer", "jugar a la pelota"], r: "dibujar"},
+                {p: "¿Las figuras tienen lados y...?", ops: ["esquinas", "patas", "alas"], r: "esquinas"},
+                {p: "¿Qué forma tiene una moneda?", ops: ["círculo", "cuadrado", "triángulo"], r: "círculo"},
+                {p: "¿Cuando pintamos debemos ser...?", ops: ["cuidadosos", "sucios", "rápidos"], r: "cuidadosos"},
+                {p: "¿Podemos dibujar animales?", ops: ["sí", "no", "solo casas"], r: "sí"},
+                {p: "¿Todos dibujamos distinto?", ops: ["sí", "no", "todos igual"], r: "sí"},
+                {p: "¿Qué forma tiene un semáforo?", ops: ["rectángulo", "círculo", "triángulo"], r: "rectángulo"},
+                {p: "¿Para borrar usamos...?", ops: ["goma", "lápiz", "pincel"], r: "goma"},
+                {p: "¿Las nubes suelen dibujarse...?", ops: ["redonditas", "cuadradas", "puntiagudas"], r: "redonditas"},
+                {p: "¿El arte es divertido?", ops: ["sí", "no", "a veces"], r: "sí"},
+                {p: "¿Dibujamos cosas bonitas o feas?", ops: ["lo que queramos", "solo bonitas", "solo feas"], r: "lo que queramos"},
+                {p: "¿Tu dibujo es especial?", ops: ["sí", "no", "igual a todos"], r: "sí"}
+            ],
+            musica: [
+                {p: "¿Qué hace la campanita?", ops: ["tin tin", "guau guau", "miau miau"], r: "tin tin"},
+                {p: "¿Qué hace el tambor?", ops: ["tum tum", "pio pio", "cuac cuac"], r: "tum tum"},
+                {p: "¿Con qué parte del cuerpo escuchamos?", ops: ["oídos", "ojos", "nariz"], r: "oídos"},
+                {p: "¿Con qué hacemos sonidos al aplaudir?", ops: ["manos", "pies", "cabeza"], r: "manos"},
+                {p: "¿Con qué hacemos sonidos al zapatear?", ops: ["pies", "manos", "boca"], r: "pies"},
+                {p: "¿El canto sale de nuestra...?", ops: ["voz", "mano", "pie"], r: "voz"},
+                {p: "¿La música nos hace sentir...?", ops: ["alegría", "frío", "hambre"], r: "alegría"},
+                {p: "¿El silbido sale de la...?", ops: ["boca", "nariz", "mano"], r: "boca"},
+                {p: "¿Qué instrumento tiene cuerdas?", ops: ["guitarra", "tambor", "flauta"], r: "guitarra"},
+                {p: "¿Qué instrumento soplamos?", ops: ["flauta", "maraca", "tambor"], r: "flauta"},
+                {p: "¿Las maracas suenan...?", ops: ["chac chac", "tum tum", "tin tin"], r: "chac chac"},
+                {p: "¿Cuando cantamos juntos es...?", ops: ["más bonito", "feo", "igual"], r: "más bonito"},
+                {p: "¿Hay sonidos fuertes y...?", ops: ["suaves", "grandes", "pequeños"], r: "suaves"},
+                {p: "¿El ruido es distinto a la música?", ops: ["sí", "no", "a veces"], r: "sí"},
+                {p: "¿Podemos mover el cuerpo con la música?", ops: ["sí", "no", "solo quedarnos quietos"], r: "sí"},
+                {p: "¿Qué hace el silbato?", ops: ["fiu fiu", "tum tum", "chac chac"], r: "fiu fiu"},
+                {p: "¿La música nos ayuda a...?", ops: ["expresarnos", "comer", "dormir siempre"], r: "expresarnos"},
+                {p: "¿Todos tenemos voz distinta?", ops: ["sí", "no", "todos igual"], r: "sí"},
+                {p: "¿Podemos inventar canciones?", ops: ["sí", "no", "solo las que nos enseñan"], r: "sí"},
+                {p: "¿Qué suena al golpear dos palitos?", ops: ["clac clac", "tin tin", "pio pio"], r: "clac clac"},
+                {p: "¿La música está en todas partes?", ops: ["sí", "no", "solo en la escuela"], r: "sí"},
+                {p: "¿Las canciones nos cuentan...?", ops: ["historias", "comida", "ropa"], r: "historias"},
+                {p: "¿Es bonito cantar para los demás?", ops: ["sí", "no", "solo solo"], r: "sí"},
+                {p: "¿El ritmo es cuando suena...?", ops: ["en orden", "muy fuerte", "muy rápido"], r: "en orden"},
+                {p: "¿Qué instrumento es pequeño y de viento?", ops: ["pito", "tambor", "guitarra"], r: "pito"},
+                {p: "¿Podemos bailar con música lenta y...?", ops: ["rápida", "sola", "sin ritmo"], r: "rápida"},
+                {p: "¿Escuchar música nos relaja o alegra?", ops: ["sí", "no", "nos aburre"], r: "sí"},
+                {p: "¿Cuidamos nuestros oídos de ruidos fuertes?", ops: ["sí", "no", "da igual"], r: "sí"},
+                {p: "¿Hacer música con amigos es...?", ops: ["divertido", "aburrido", "malo"], r: "divertido"},
+                {p: "¿La música es un lenguaje...?", ops: ["universal", "solo de unos", "sin sentido"], r: "universal"}
+            ],
+            expresion: [
+                {p: "¿Con qué mostramos alegría?", ops: ["sonrisa", "llanto", "ceño fruncido"], r: "sonrisa"},
+                {p: "¿Con qué mostramos tristeza?", ops: ["llanto", "risa", "saltos"], r: "llanto"},
+                {p: "¿Cuando tenemos miedo nos...?", ops: ["escondemos", "reímos", "bailamos"], r: "escondemos"},
+                {p: "¿Cuando estamos alegres nos gusta...?", ops: ["saltar", "estar quietos", "llorar"], r: "saltar"},
+                {p: "¿Podemos imitar movimientos de animales?", ops: ["sí", "no", "solo personas"], r: "sí"},
+                {p: "¿Con el cuerpo podemos decir...?", ops: ["cosas sin hablar", "palabras largas", "nada"], r: "cosas sin hablar"},
+                {p: "¿Cuando saludamos movemos la...?", ops: ["mano", "pierna", "cabeza solo"], r: "mano"},
+                {p: "¿Podemos movernos lento y...?", ops: ["rápido", "nunca", "solo igual"], r: "rápido"},
+                {p: "¿El baile es moverse con...?", ops: ["ritmo", "fuerza", "ruido"], r: "ritmo"},
+                {p: "¿Podemos hacer gestos con la cara?", ops: ["sí", "no", "solo con las manos"], r: "sí"},
+                {p: "¿Cuando estamos enojados fruncimos el...?", ops: ["ceño", "labio", "pelo"], r: "ceño"},
+                {p: "¿Podemos jugar a ser otros personajes?", ops: ["sí", "no", "solo nosotros mismos"], r: "sí"},
+                {p: "¿Moverse nos hace sentir...?", ops: ["bien", "mal", "cansado siempre"], r: "bien"},
+                {p: "¿Podemos estirar el cuerpo como un...?", ops: ["gato", "piedra", "mesa"], r: "gato"},
+                {p: "¿Caminar de puntitas es moverse...?", ops: ["suave", "fuerte", "rápido"], r: "suave"},
+                {p: "¿Todos bailamos distinto?", ops: ["sí", "no", "todos igual"], r: "sí"},
+                {p: "¿Hacer muecas es divertido?", ops: ["sí", "no", "feo"], r: "sí"},
+                {p: "¿Cuando damos un abrazo mostramos...?", ops: ["cariño", "enojo", "miedo"], r: "cariño"},
+                {p: "¿Podemos usar las manos para contar una historia?", ops: ["sí", "no", "solo la voz"], r: "sí"},
+                {p: "¿Saltar es una forma de...?", ops: ["expresión", "comer", "dormir"], r: "expresión"},
+                {p: "¿El teatro es jugar a...?", ops: ["ser alguien más", "dormir", "comer"], r: "ser alguien más"},
+                {p: "¿Podemos movernos como el viento?", ops: ["sí", "no", "solo como animales"], r: "sí"},
+                {p: "¿Respetamos cómo se mueven los demás?", ops: ["sí", "no", "solo a mí"], r: "sí"},
+                {p: "¿Con la mirada también decimos...?", ops: ["cosas", "palabras", "nada"], r: "cosas"},
+                {p: "¿Bailar con amigos es...?", ops: ["más alegre", "raro", "malo"], r: "más alegre"},
+                {p: "¿Podemos estar quietos como una estatua?", ops: ["sí", "no", "no puedo estar quieto"], r: "sí"},
+                {p: "¿Las emociones se ven en la...?", ops: ["cara", "mano", "pie"], r: "cara"},
+                {p: "¿Es bueno expresar lo que sentimos?", ops: ["sí", "no", "esconderse"], r: "sí"},
+                {p: "¿El arte nos deja ser...?", ops: ["libres", "tristes", "callados"], r: "libres"},
+                {p: "¿Tú expresión es única?", ops: ["sí", "no", "igual a todos"], r: "sí"}
+            ]
+        };
+
+        let actActual = [];
+        let indice = 0;
+
+        // Elementos
+        const btnColores = document.getElementById('btnColores');
+        const btnDibujo = document.getElementById('btnDibujo');
+        const btnMusica = document.getElementById('btnMusica');
+        const btnExpresion = document.getElementById('btnExpresion');
+        const menu = document.getElementById('menu');
+        const areaAct = document.getElementById('areaAct');
+        const tituloAct = document.getElementById('tituloAct');
+        const progreso = document.getElementById('progreso');
+        const pregunta = document.getElementById('pregunta');
+        const opciones = document.getElementById('opciones');
+        const mensaje = document.getElementById('mensaje');
+        const btnLeer = document.getElementById('btnLeer');
+        const btnSig = document.getElementById('btnSig');
+        const btnVolver = document.getElementById('btnVolver');
+
+        // Cargar ejercicio
+        function cargarEjercicio() {
+            const ej = actActual[indice];
+            progreso.textContent = `Ejercicio ${indice+1} de ${actActual.length}`;
+            pregunta.textContent = ej.p;
+            opciones.innerHTML = '';
+            mensaje.textContent = '';
+            btnSig.style.display = 'none';
+            ej.ops.forEach(op => {
+                const b = document.createElement('button');
+                b.className = 'opcion';
+                b.textContent = op;
+                b.onclick = () => verificar(op, ej.r);
+                opciones.appendChild(b);
+            });
+        }
+
+        // Iniciar actividad
+        function iniciar(tipo, titulo) {
+            actActual = actividades[tipo];
+            indice = 0;
+            menu.style.display = 'none';
+            areaAct.style.display = 'block';
+            tituloAct.textContent = titulo;
+            cargarEjercicio();
+        }
+
+        // Leer en voz
+        function voz(texto) {
+            window.speechSynthesis.cancel();
+            const v = new SpeechSynthesisUtterance(texto);
+            v.lang = 'es-ES'; v.rate = 0.85;
+            window.speechSynthesis.speak(v);
+        }
+
+        // Verificar respuesta
+        function verificar(elegida, correcta) {
+            opciones.innerHTML = '';
+            if(elegida === correcta){
+                mensaje.textContent = "✅ ¡Muy bien!";
+                mensaje.className = "mensaje correcto";
+                voz("¡Muy bien! La respuesta es " + correcta);
+            } else {
+                mensaje.textContent = `❌ No. La respuesta es: ${correcta}`;
+                mensaje.className = "mensaje incorrecto";
+                voz("No es correcto. La respuesta es " + correcta);
+            }
+            btnSig.style.display = 'inline-block';
+        }
+
+        // Siguiente
+        btnSig.onclick = () => {
+            indice++;
+            if(indice < actActual.length) cargarEjercicio();
+            else {
+                pregunta.textContent = "🎉 ¡Terminaste todos los ejercicios! 🎉";
+                opciones.innerHTML = '';
+                btnSig.style.display = 'none';
+                voz("¡Felicidades! Terminaste esta actividad.");
+            }
+        };
+
+        btnLeer.onclick = () => voz(pregunta.textContent);
+        btnVolver.onclick = () => { areaAct.style.display = 'none'; menu.style.display = 'flex'; window.speechSynthesis.cancel(); };
+
+        // Botones menú
+        btnColores.onclick = () => iniciar('colores', '🌈 Los Colores');
+        btnDibujo.onclick = () => iniciar('dibujo', '✏️ Dibujo y Formas');
+        btnMusica.onclick = () => iniciar('musica', '🎵 Música y Sonidos');
+        btnExpresion.onclick = () => iniciar('expresion', '💃 Expresión Corporal');
+    </script>
+</body>
+</html>
